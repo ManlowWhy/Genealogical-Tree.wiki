@@ -7,12 +7,15 @@ Profesor
 II Semestre 2025
 
 ## Integrantes del equipo
-**Olman Alonso Sibaja Ramos**  
-  *Carnet:__*
-**Gabriel Morales Orozco**  
-  *Carnet:__*
-**Gabs Chaves León**  
-  *Carnet:__*
+
+- **Olman Alonso Sibaja Ramos**  
+  *Carné: ______________________*
+
+- **Gabriel Morales Orozco**  
+  *Carné: ______________________*
+
+- **Gabs Chaves León**  
+  *Carné: ______________________*
 
 
 
