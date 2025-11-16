@@ -1,19 +1,20 @@
 ----------------------------------
 # Proyecto 2 – Árbol Genealógico  
-### CE1103 – Algoritmos y Estructuras de Datos 1  
-### Escuela de Ingeniería en Computadores - Tecnológico de Costa Rica  
-### II Semestre 2025
+CE1103 – Algoritmos y Estructuras de Datos 1  
+Escuela de Ingeniería en Computadores - Tecnológico de Costa Rica  
+Profesor
+**Leonardo Araya Martínez**
+II Semestre 2025
 
 ## Integrantes del equipo
 **Olman Alonso Sibaja Ramos**  
-  *Carnet:
+  *Carnet: *
 **Gabriel Morales Orozco**  
-  *Carnet:
+  *Carnet: *
 **Gabs Chaves León**  
-  *Carnet:
+  *Carnet: *
 
-## Profesor
-**Leonardo Araya Martínez**
+
 
 ----------------------------------
 
