@@ -38,10 +38,9 @@ El objetivo principal es aplicar los conocimientos de estructuras de datos para 
 ## Contenidos del Wiki
 
 - [Introducción](./Introducción)
-- [Requerimientos del Proyecto](./Requerimientos)
-- [Diagrama de Clases](./Diagrama-de-Clases)
-- [Manual de Usuario](./Manual-de-Usuario)
+- [Diagramas](./Diagramas)
 - [Aprendizajes del Proyecto](./Aprendizajes)
+- [Manual de Usuario](./Manual-de-Usuario)
 - [Pruebas Unitarias](./Pruebas-Unitarias)
 
 ----------------------------------
