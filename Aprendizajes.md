@@ -139,6 +139,7 @@ Este proyecto consolidó nuestro primer año en el TEC y nos mostró con clarida
 
 Uno de los aprendizajes más significativos durante el desarrollo de este proyecto fue el uso de GitHub como herramienta profesional para organizar, versionar y documentar nuestro trabajo.
 
+
  **Uso de GitHub como repositorio principal**
 Aprendimos a:
 - Crear un repositorio desde cero e integrarlo con Visual Studio.  
@@ -146,6 +147,7 @@ Aprendimos a:
 - Revisar el historial de cambios para identificar cuándo se introdujo un error.  
 - Utilizar GitHub como un punto central donde todos los integrantes del equipo trabajan de manera coordinada. 
 Comprendimos que esta metodología reduce errores y facilita la colaboración.
+
 
  **Uso de la Wiki de GitHub como documento técnico externo**  
 La Wiki fue un componente esencial requerido oficialmente por el proyecto, por lo que dedicamos tiempo a aprender:
@@ -155,6 +157,7 @@ La Wiki fue un componente esencial requerido oficialmente por el proyecto, por l
 Este aprendizaje nos permitió documentar el proyecto de forma profesional, clara y navegable, utilizando buenas prácticas de ingeniería como:
 - Separación entre código y documentación  
 - Organización jerárquica  
+
 
  **Integración del trabajo de todos los integrantes**
 GitHub nos permitió trabajar simultáneamente sin perder información. 
