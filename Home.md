@@ -9,13 +9,13 @@ II Semestre 2025
 ## Integrantes del equipo
 
 - **Olman Alonso Sibaja Ramos**  
-  *Carnet: ______________________*
+  *Carnet: 2025083069*
 
 - **Gabriel Morales Orozco**  
-  *Carnet: ______________________*
+  *Carnet: 2025800127*
 
 - **Gabs Chaves León**  
-  *Carnet: ______________________*
+  *Carnet: 2015183048*
 
 
 
