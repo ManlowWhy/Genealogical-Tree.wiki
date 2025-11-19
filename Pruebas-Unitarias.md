@@ -23,7 +23,7 @@ Estas pruebas verifican el funcionamiento del método interno CalcularEdad ubica
 Que una persona que cumple años durante el año actual tenga la edad correcta incluso si aún no cumple su cumpleaños en la fecha de prueba.
 
 **Prueba el método:**  
-CalcularEdad.
+`CalcularEdad`
 
 **Importancia:**  
 Evita errores cuando alguien está cerca de cumplir años.
@@ -35,7 +35,7 @@ Evita errores cuando alguien está cerca de cumplir años.
 Que si el cumpleaños es al día siguiente, la edad regresada sea la correcta (sin adelantarse al cumpleaños).
 
 **Prueba el método:**  
-CalcularEdad
+`CalcularEdad`
 
 **Importancia:**  
 Confirma que la aplicación no suma edad antes de tiempo.
@@ -47,7 +47,7 @@ Confirma que la aplicación no suma edad antes de tiempo.
 Que si el usuario ingresa accidentalmente una fecha futura, la edad calculada sea 0, evitando inconsistencias.
 
 **Prueba el método:**  
-CalcularEdad
+`CalcularEdad`
 
 **Importancia:**  
 Evita edades negativas y mantiene integridad en el registro.
@@ -66,7 +66,7 @@ Cada prueba inicia con GrafoFamiliar.Nodos.Clear() para garantizar independencia
 Que al agregar un nodo con referencia a un padre, la relación entre ambos se cree correctamente en el grafo.
 
 **Prueba el método:**  
-GrafoFamiliar.AgregarNodo()
+`GrafoFamiliar.AgregarNodo()`
 
 **Importancia:**  
 Comprueba que las relaciones familiares se registran en la estructura del grafo.
@@ -78,7 +78,7 @@ Comprueba que las relaciones familiares se registran en la estructura del grafo.
 Que el nodo se agregue usando su parentezco como clave dentro del diccionario `Nodos`.
 
 **Prueba el método:**  
-AgregarNodo
+`AgregarNodo`
 
 **Importancia:**  
 Evita claves incorrectas o inconsistentes en la estructura interna.
@@ -89,7 +89,7 @@ Evita claves incorrectas o inconsistentes en la estructura interna.
 Que cuando dos personas tienen el mismo parentezco principal, el segundo nodo reemplace al primero en la clave correspondiente.
 
 **Prueba el método:**  
-AgregarNodo
+`AgregarNodo`
 
 **Importancia:**  
 Evita duplicados y garantiza la actualización correcta del grafo.
@@ -101,7 +101,7 @@ Evita duplicados y garantiza la actualización correcta del grafo.
 Que si se intenta agregar un nodo hijo cuyo padre no existe en el grafo, no se cree una relación inválida.
 
 **Prueba el método:**  
-AgregarNodo
+`AgregarNodo`
 
 **Importancia:**  
 Asegura integridad relacional dentro del grafo familiar.
@@ -115,7 +115,7 @@ Estas pruebas validan la lógica que clasifica el parentezco por niveles generac
 
  **8. ObtenerNivelGeneracional_ValidaCorrectamente**
 **Valida:**  
-Que el método privado ObtenerNivelGeneracional clasifique correctamente los niveles:
+Que el método privado `ObtenerNivelGeneracional` clasifique correctamente los niveles:
 
 | Parentezco | Nivel |
 |------------|--------|
@@ -125,7 +125,7 @@ Que el método privado ObtenerNivelGeneracional clasifique correctamente los niv
 | Primo      | 3 |
 
 **Prueba el método:**  
-ObtenerNivelGeneracional (método privado de FormRegistro invocado via `PrivateObject`)
+`ObtenerNivelGeneracional` (método privado de FormRegistro invocado via `PrivateObject`)
 
 **Importancia:**  
 Define cómo se ordenarán visual o lógicamente los familiares en el árbol.
@@ -137,7 +137,7 @@ Define cómo se ordenarán visual o lógicamente los familiares en el árbol.
 Que el sistema identifique correctamente quién es el padre/madre según el tipo de parentezco asignado al nodo ingresado.
 
 **Prueba el método:**  
-Un método interno manejado dentro de FormRegistro para determinar jerarquía.
+`ObtenerPadresSegunParentezco`
 
 **Importancia:**  
 Controla la coherencia del árbol genealógico.
@@ -149,7 +149,7 @@ Controla la coherencia del árbol genealógico.
 Que si el parentezco ingresado no corresponde a ninguna relación padre-hijo válida, el sistema no asigne un padre erróneo.
 
 **Prueba el método:**  
-El mismo método de detección de padres que la prueba anterior.
+`ObtenerPadresSegunParentezco`
 
 **Importancia:**  
 Evita relaciones inventadas o ciclos en el árbol.
