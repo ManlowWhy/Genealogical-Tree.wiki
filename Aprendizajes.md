@@ -9,8 +9,9 @@ Esta sección resume los aprendizajes más significativos que obtuvimos durante 
 ## 1. Comprensión profunda de estructuras de datos
 
  **Árbol genealógico como estructura de datos real**
-Al implementar clases como Persona y NodoFamiliar, aprendimos a representar un linaje mediante un árbol donde cada nodo conserva referencias coherentes a padres e hijos. Comprendimos mejor:
+Al implementar clases como Persona y NodoFamiliar, aprendimos a representar un linaje mediante un árbol donde cada nodo conserva referencias coherentes a padres e hijos. 
 
+Comprendimos mejor:
 - Relaciones padre–hijo  
 - Cómo evitar ciclos y relaciones inválidas  
 - Cómo validar la coherencia de la información familiar  
@@ -19,8 +20,9 @@ Al implementar clases como Persona y NodoFamiliar, aprendimos a representar un l
 La construcción del árbol no solo reforzó la teoría vista en el curso, sino que nos permitió aplicarla para resolver un problema concreto y visual.
 
  **Implementación manual de un grafo**
-El requerimiento del proyecto exigía crear un grafo desde cero. Esto nos obligó a:
+El requerimiento del proyecto exigía crear un grafo desde cero. 
 
+Esto nos obligó a:
 - Implementar listas de adyacencia propias en la clase `GrafoFamiliar`  
 - Gestionar nodos mediante coordenadas reales  
 - Crear métodos para recorrer el grafo  
@@ -58,21 +60,7 @@ El uso del DateTimePicker fue especialmente importante, ya que pasamos de un cam
 
 ----------------------------------
 
-##  3. Representación gráfica en un mapa mundial
-
-Uno de los módulos más retadores fue el mapa interactivo, pues implicó:
-
-- Cargar una imagen de mapa mundial  
-- Transformar coordenadas en posiciones manejables en la interfaz  
-- Colocar las fotos de los familiares sobre esas posiciones  
-- Detectar clics sobre cada foto  
-- Activar el cálculo de distancias al seleccionar un nodo  
-
-Esto nos enseñó a integrar lógica de estructuras de datos con elementos visuales, un desafío real del desarrollo de software.
-
-----------------------------------
-
-## 4. Creación de pruebas unitarias para garantizar calidad
+## 3. Creación de pruebas unitarias para garantizar calidad
 
 El proyecto nos permitió escribir nuestras primeras pruebas unitarias reales mediante MSTest. Implementamos pruebas como:
 
@@ -87,11 +75,9 @@ Gracias a esto aprendimos:
 - A estructurar proyectos de pruebas separados de la aplicación principal  
 - A escribir pruebas reproducibles y confiables  
 
-Esta experiencia fue fundamental, porque nos permitió entender la importancia de la calidad y estabilidad del código, especialmente en un proyecto que será evaluado en una defensa presencial.
-
 ----------------------------------
 
-## 5. Manejo de errores y depuración
+## 4. Manejo de errores y depuración
 
 Durante el desarrollo nos enfrentamos a varios desafíos reales:
 
@@ -113,7 +99,7 @@ Cada error nos enseñó a:
 
 ----------------------------------
 
-## 6. Trabajo colaborativo y distribución de responsabilidades
+## 5. Trabajo colaborativo y distribución de responsabilidades
 
 Este proyecto fue desarrollado por tres integrantes. Esto implicó aprender a trabajar como equipo en un entorno similar al de la ingeniería profesional:
 
@@ -127,7 +113,7 @@ También aprendimos que la comunicación es clave, especialmente al modificar cl
 
 ----------------------------------
 
-## 7. Introducción al diseño de software
+## 6. Introducción al diseño de software
 
 El proyecto nos permitió entender conceptos fundamentales como:
 
@@ -137,14 +123,11 @@ El proyecto nos permitió entender conceptos fundamentales como:
 - Uso de clases estáticas para manejar datos globales 
 - Construcción de modelos claros antes de escribir código  
 
-Cada decisión de diseño nos acercó más a pensar como ingenieros, no solo como programadores.
-
 ----------------------------------
 
-## 8. Lecciones personales de nuestro primer año
+## 7. Lecciones personales de nuestro primer año
 
 Además de lo técnico, este proyecto nos dejó aprendizajes personales como:
-
 - La importancia de enfrentar proyectos que parecen grandes al inicio  
 - Aprender a leer y entender especificaciones formales  
 - Entender que escribir código no es suficiente: hay que justificarlo   
@@ -156,7 +139,7 @@ Este proyecto consolidó nuestro primer año en el TEC y nos mostró con clarida
 
 ----------------------------------
 
-## 9. Aprendizajes sobre GitHub, manejo de branches e integración de documentación en la Wiki
+## 8. Aprendizajes sobre GitHub, manejo de branches e integración de documentación en la Wiki
 
 Uno de los aprendizajes más significativos durante el desarrollo de este proyecto fue el uso de GitHub como herramienta profesional para organizar, versionar y documentar nuestro trabajo.
 
