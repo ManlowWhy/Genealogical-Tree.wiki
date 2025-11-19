@@ -2,11 +2,11 @@
 
 El proyecto incorpora un conjunto de pruebas unitarias diseñadas para validar el funcionamiento interno de las principales estructuras y métodos de la aplicación. Estas pruebas garantizan que el árbol genealógico, el grafo familiar, el cálculo de edades y la lógica de parentescos funcionen correctamente aun cuando el proyecto crezca en complejidad.
 
-Las pruebas se desarrollaron utilizando **MSTest** y se agrupan en tres archivos principales:
+El proyecto cuenta con **10 pruebas unitarias**, distribuidas en tres módulos principales:
 
-- EdadTests.cs
-- GrafoFamiliarTests.cs
-- RelacionesArbolTests.cs
+- **EdadTests (3 pruebas)**
+- **GrafoFamiliarTests (4 pruebas)**
+- **RelacionesArbolTests (3 pruebas)**
 
 A continuación, se detallan una por una, explicando qué hace cada prueba, qué se busca asegurar y qué parte del proyecto valida.
 
@@ -16,67 +16,90 @@ A continuación, se detallan una por una, explicando qué hace cada prueba, qué
 
 Estas pruebas verifican el funcionamiento del método interno CalcularEdad ubicado en **FormRegistro**, utilizando PrivateType para probar un método privado estático.
 
-### **1.1 CalcularEdad_FechaCorrecta_RegresaEdadReal**
-**Objetivo:**  
-Verifica que cuando se ingresa una fecha válida de nacimiento, el método devuelve la edad correcta.
+  **1. CalcularEdad_CuandoCumpleEsteAño_RegresaEdadCorrecta**
+**Valida:**  
+Que una persona que cumple años durante el año actual tenga la edad correcta incluso si aún no cumple su cumpleaños en la fecha de prueba.
 
-**Qué valida:**  
-- Cálculo correcto basado en `DateTime.Today`
-- Diferencias de años según si la persona ya cumplió años o no
-- Comportamiento normal del método
+**Prueba el método:**  
+CalcularEdad.
 
-**Relevancia en el proyecto:**  
-Garantiza que el campo "Edad" en el formulario siempre muestre el valor correcto.
+**Importancia:**  
+Evita errores cuando alguien está cerca de cumplir años.
 
 ---
 
-### **1.2 CalcularEdad_FechaFutura_RegresaCero**
-**Objetivo:**  
-Verificar que si el usuario selecciona por error una fecha futura, la aplicación devuelva 0 años.
+ **2. CalcularEdad_CuandoCumplemanana_RegresaEdadCorrecta**
+**Valida:**  
+Que si el cumpleaños es al día siguiente, la edad regresada sea la correcta (sin adelantarse al cumpleaños).
 
-**Qué valida:**  
-- Manejo de fechas incorrectas  
-- Protección contra datos inválidos  
-- Comportamiento esperado cuando el input viola la lógica del proyecto  
+**Prueba el método:**  
+CalcularEdad
 
-**Relevancia:**  
-Evita edades negativas y asegura integridad en el formulario de registro.
+**Importancia:**  
+Confirma que la aplicación no suma edad antes de tiempo.
 
+---
+
+ **3. CalcularEdad_FechaFutura_RegresaCero**
+**Valida:**  
+Que si el usuario ingresa accidentalmente una fecha futura, la edad calculada sea 0, evitando inconsistencias.
+
+**Prueba el método:**  
+CalcularEdad
+
+**Importancia:**  
+Evita edades negativas y mantiene integridad en el registro.
 ---
 
 ## 2. Pruebas del grafo familiar (GrafoFamiliarTests.cs)
 
 Estas pruebas validan el funcionamiento de la clase GrafoFamiliar, que almacena nodos por parentezco y gestiona la red geográfica de miembros.
-
 Cada prueba inicia con GrafoFamiliar.Nodos.Clear() para garantizar independencia.
 
 ---
 
-### **2.1 AgregarNodo_AgregaCorrectamente_NuevoNodo**
-**Objetivo:**  
-Garantizar que al añadir un nodo familiar nuevo, este se agrega correctamente al diccionario de nodos.
+  **4. AgregarNodo_ConPadre_CreaRelacionCorrecta**
+**Valida:**  
+Que al agregar un nodo con referencia a un padre, la relación entre ambos se cree correctamente en el grafo.
 
-**Qué valida:**  
-- Que la clave del parentezco exista después de la inserción  
-- Que el objeto almacenado sea exactamente el nodo añadido  
-- Integridad del diccionario de nodos
+**Prueba el método:**  
+GrafoFamiliar.AgregarNodo()
 
-**Relevancia:**  
-Asegura que el grafo registre todos los nodos necesarios para el mapa.
+**Importancia:**  
+Comprueba que las relaciones familiares se registran en la estructura del grafo.
 
------------------------------
+---
 
-### **2.2 AgregarNodo_MismoParentezco_ReemplazaPorUltimoInsertado**
-**Objetivo:**  
-Verificar qué ocurre si dos personas se registran con el mismo parentezco primaria (Madre, Padre, etc.).
+ **5. AgregarNodo_InsertaConClaveCorrecta**
+**Valida:**  
+Que el nodo se agregue usando su parentezco como clave dentro del diccionario `Nodos`.
 
-**Qué valida:**  
-- Que el grafo siempre conserve el nodo más reciente para un parentezco duplicado  
-- Que no existan claves repetidas  
-- Comportamiento consistente del registro de nodos
+**Prueba el método:**  
+AgregarNodo
 
-**Relevancia:**  
-Evita errores en la visualización del mapa, donde cada parentezco funciona como una clave única.
+**Importancia:**  
+Evita claves incorrectas o inconsistentes en la estructura interna.
+
+---
+  **6. AgregarNodo_MismoParentezco_ReemplazaPorUltimoInsertado**
+**Valida:**  
+Que cuando dos personas tienen el mismo parentezco principal, el segundo nodo reemplace al primero en la clave correspondiente.
+
+**Prueba el método:**  
+AgregarNodo
+
+**Importancia:**  
+Evita duplicados y garantiza la actualización correcta del grafo.
+
+ **7. AgregarNodo_PadreNoExiste_NoCreaRelacion**
+**Valida:**  
+Que si se intenta agregar un nodo hijo cuyo padre no existe en el grafo, no se cree una relación inválida.
+
+**Prueba el método:**  
+AgregarNodo
+
+**Importancia:**  
+Asegura integridad relacional dentro del grafo familiar.
 
 ---
 
@@ -84,38 +107,46 @@ Evita errores en la visualización del mapa, donde cada parentezco funciona como
 
 Estas pruebas validan la lógica que clasifica el parentezco por niveles generacionales, invocando el método privado ObtenerNivelGeneracional mediante PrivateObject.
 
-El método se encuentra dentro de **FormRegistro**.
+ **8. ObtenerNivelGeneracional_ValidaCorrectamente**
+**Valida:**  
+Que el método privado ObtenerNivelGeneracional clasifique correctamente los niveles:
 
----
-
-### **3.1 ObtenerNivelGeneracional_ClasificaCorrectamente_Parentescos**
-**Objetivo:**  
-Verificar que cada tipo de parentezco sea asignado al nivel generacional correcto.
-
-Se prueban los siguientes casos:
-
-| Parentezco | Nivel esperado |
-|------------|----------------|
+| Parentezco | Nivel |
+|------------|--------|
 | Abuela     | 0 |
 | Madre      | 1 |
 | Hija       | 2 |
 | Primo      | 3 |
 
-**Qué valida:**
+**Prueba el método:**  
+ObtenerNivelGeneracional (método privado de FormRegistro invocado via `PrivateObject`)
 
-- Que el método interno reconoce palabras clave en el parentezco  
-- Que cada clasificación se mapea al nivel correcto  
-- Que el algoritmo funciona aun cuando no existe una categoría directa  
-- Que el método no depende de la interfaz ni de formularios
-
-**Relevancia:**  
-Esta lógica es fundamental para la organización del árbol y para futuros módulos donde se podrían mostrar diagramas o agrupaciones familiares.
+**Importancia:**  
+Define cómo se ordenarán visual o lógicamente los familiares en el árbol.
 
 ---
 
-### **3.2 Limpieza del grafo después de las pruebas**
-La clase incluye un método `Limpiar()` que restablece `GrafoFamiliar.Nodos`.  
-Forma parte de la preparación del entorno y demuestra buenas prácticas de aislamiento entre pruebas.
+ **9. ObtenerPadresSegunParentezco_RegresaPadresCorrectos**
+**Valida:**  
+Que el sistema identifique correctamente quién es el padre/madre según el tipo de parentezco asignado al nodo ingresado.
+
+**Prueba el método:**  
+Un método interno manejado dentro de FormRegistro para determinar jerarquía.
+
+**Importancia:**  
+Controla la coherencia del árbol genealógico.
+
+---
+
+ **10. ObtenerPadresSegunParentezco_ParentescoInvalido_RegresaNulo**
+**Valida:**  
+Que si el parentezco ingresado no corresponde a ninguna relación padre-hijo válida, el sistema no asigne un padre erróneo.
+
+**Prueba el método:**  
+El mismo método de detección de padres que la prueba anterior.
+
+**Importancia:**  
+Evita relaciones inventadas o ciclos en el árbol.
 
 ---
 
