@@ -131,7 +131,7 @@ Además de lo técnico, este proyecto nos dejó aprendizajes personales como:
 - Crecer en disciplina, orden y responsabilidad  
 - Ver cómo lo aprendido en clase se convierte en algo tangible y funcional  
 
-Este proyecto consolidó nuestro primer año en el TEC y nos mostró con claridad el tipo de retos que enfrentaremos como futuros ingenieros en computadores.
+Este proyecto nos mostró con claridad el tipo de retos que enfrentaremos como futuros ingenieros en computadores.
 
 ----------------------------------
 
