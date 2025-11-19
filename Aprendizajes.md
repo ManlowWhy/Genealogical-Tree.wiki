@@ -156,8 +156,43 @@ Este proyecto consolidó nuestro primer año en el TEC y nos mostró con clarida
 
 ----------------------------------
 
+## 9. Aprendizajes sobre GitHub, manejo de branches e integración de documentación en la Wiki
+
+Uno de los aprendizajes más significativos durante el desarrollo de este proyecto fue el uso de GitHub como herramienta profesional para organizar, versionar y documentar nuestro trabajo.
+
+### Uso de GitHub como repositorio principal 
+ 
+Aprendimos a:
+- Crear un repositorio desde cero e integrarlo con Visual Studio.  
+- Subir un proyecto complejo con múltiples carpetas, recursos e imágenes.    
+- Revisar el historial de cambios para identificar cuándo se introdujo un error.  
+- Utilizar GitHub como un punto central donde todos los integrantes del equipo trabajan de manera coordinada. 
+
+Comprendimos que esta metodología reduce errores y facilita la colaboración.
+
+### Uso de la Wiki de GitHub como documento técnico externo  
+
+La Wiki fue un componente esencial requerido oficialmente por el proyecto, por lo que dedicamos tiempo a aprender:
+- Cómo crear páginas individuales para cada sección de la documentación  
+- Cómo estructurar la Wiki para que funcione como si fuera un sitio web  
+- Cómo agregar títulos, índices, secciones y enlaces internos    
+
+Este aprendizaje nos permitió documentar el proyecto de forma profesional, clara y navegable, utilizando buenas prácticas de ingeniería como:
+- Separación entre código y documentación  
+- Organización jerárquica  
+
+### Integración del trabajo de todos los integrantes
+GitHub nos permitió trabajar simultáneamente sin perder información. 
+
+Aprendimos a:
+- Integrar cambios desde distintas ramas hacia main  
+- Revisar y probar los cambios de compañeros antes de fusionarlos  
+- Resolver conflictos cuando dos personas editaban el mismo archivo  
+
+----------------------------------
+
 ## Conclusión
 
-Desarrollar este proyecto no solo reforzó nuestros conocimientos técnicos, sino que también nos permitió crecer como equipo y como estudiantes. Cada módulo árbol genealógico, grafo, interfaz gráfica, mapa interactivo y pruebas representó un aprendizaje significativo que nos prepara para proyectos más complejos en los siguientes años de la carrera.
+Desarrollar este proyecto no solo reforzó nuestros conocimientos técnicos, sino que también nos permitió crecer como equipo y como estudiantes. La creación del módulo árbol genealógico, grafo, interfaz gráfica, mapa interactivo y pruebas representó un aprendizaje significativo que nos prepara para proyectos más complejos en los siguientes años de la carrera.
 
 Este documento resume nuestra evolución y el camino que recorrimos para construir una solución completa, coherente y funcional.
