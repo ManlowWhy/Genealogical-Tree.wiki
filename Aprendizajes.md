@@ -160,6 +160,7 @@ Este aprendizaje nos permitió documentar el proyecto de forma profesional, clar
 
 
  **Integración del trabajo de todos los integrantes**
+
 GitHub nos permitió trabajar simultáneamente sin perder información. 
 Aprendimos a:
 - Integrar cambios desde distintas ramas hacia main  
