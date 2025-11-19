@@ -37,36 +37,36 @@ El objetivo principal es aplicar los conocimientos de estructuras de datos para 
 
 A continuación, se presenta el como los **requerimientos oficiales** del Proyecto 2 se integran dentro de esta aplicación, describiendo tanto su intención como el estado actual de implementación dentro del sistema.
 
-### **1. Crear una aplicación en C# para ingresar datos y formar un único árbol genealógico.**
+ **1. Crear una aplicación en C# para ingresar datos y formar un único árbol genealógico.**
 El proyecto implementa un formulario para registrar cada miembro de la familia. El sistema maneja un único árbol genealógico activo por sesión, cumpliendo con la especificación solicitada en el documento oficial.
 
-### **2. Permitir crear familiares y agregarlos al árbol siguiendo un linaje coherente.**
+ **2. Permitir crear familiares y agregarlos al árbol siguiendo un linaje coherente.**
 Cada persona se registra con sus datos y se inserta como nodo dentro del árbol. El modelo maneja padres, hijos y relaciones coherentes según la estructura definida en las clases del proyecto.
 
-### **3. Permitir añadir la información obligatoria:**
+ **3. Permitir añadir la información obligatoria:**
 - **Fotografía facial** – El formulario permite cargar y visualizar una imagen.  
 - **Número de cédula** – Campo obligatorio dentro del registro.  
 - **Coordenadas exactas de residencia** – Se ingresa como par de valores que brinda el Gmap (latitud y longitud).  
 - **Fecha de nacimiento** – Se implementó un selector visual con DateTimePicker.  
 - **Edad actual** – Se calcula automáticamente usando la fecha seleccionada. En caso de estar fallecida, se usa la edad al fallecer.
 
-### **4. Crear un grafo desde cero para almacenar ubicaciones.**
+ **4. Crear un grafo desde cero para almacenar ubicaciones.**
 El proyecto implementa un grafo construido manualmente mediante listas de adyacencia. Este grafo enlaza las ubicaciones geográficas de cada persona para permitir cálculos y recorridos posteriores. No se utiliza ninguna biblioteca externa.
 
-### **5. Crear y mostrar un mapa mundial con las ubicaciones del árbol genealógico.**
+ **5. Crear y mostrar un mapa mundial con las ubicaciones del árbol genealógico.**
 La aplicación carga un mapa y coloca sobre él las fotografías en sus respectivas coordenadas. Este componente ya está integrado en la interfaz.
 
-### **6. Permitir hacer clic en una foto para ver distancias respecto a los demás miembros.**
+ **6. Permitir hacer clic en una foto para ver distancias respecto a los demás miembros.**
 Al seleccionar cualquier nodo en el mapa, la aplicación calcula y muestra las distancias hacia cada uno de los demás familiares utilizando información del grafo y fórmulas geográficas.
 
-### **7. Incluir una sección de estadísticas que muestre:**
+ **7. Incluir una sección de estadísticas que muestre:**
 - El par de familiares más lejanos.  
 - El par de familiares más cercanos.  
 - La distancia promedio entre todos los miembros.  
 
 Este módulo forma parte del flujo previsto y se integra directamente con los cálculos del grafo.
 
-### **8. Crear al menos 10 pruebas unitarias.**
+ **8. Crear al menos 10 pruebas unitarias.**
 El proyecto ya incluye pruebas unitarias integradas, enfocadas en:
 - Operaciones del grafo.  
 - Cálculo de distancias.  
