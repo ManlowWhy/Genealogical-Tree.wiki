@@ -10,24 +10,20 @@ Esta sección resume los aprendizajes más significativos que obtuvimos durante 
 
  **Árbol genealógico como estructura de datos real**
 Al implementar clases como Persona y NodoFamiliar, aprendimos a representar un linaje mediante un árbol donde cada nodo conserva referencias coherentes a padres e hijos. 
-
 Comprendimos mejor:
 - Relaciones padre–hijo  
 - Cómo evitar ciclos y relaciones inválidas  
 - Cómo validar la coherencia de la información familiar  
 - Cómo almacenar solo un árbol activo por sesión  
-
 La construcción del árbol no solo reforzó la teoría vista en el curso, sino que nos permitió aplicarla para resolver un problema concreto y visual.
 
  **Implementación manual de un grafo**
 El requerimiento del proyecto exigía crear un grafo desde cero. 
-
 Esto nos obligó a:
 - Implementar listas de adyacencia propias en la clase `GrafoFamiliar`  
 - Gestionar nodos mediante coordenadas reales  
 - Crear métodos para recorrer el grafo  
 - Implementar cálculos de distancia geográfica entre nodos  
-
 Este proceso nos ayudó a comprender cómo funcionan realmente los grafos más allá de la teoría: cómo se almacenan internamente, cómo se conectan los nodos y cómo se manipulan en la práctica.
 
  **Cálculo de distancias**
@@ -143,30 +139,25 @@ Este proyecto consolidó nuestro primer año en el TEC y nos mostró con clarida
 
 Uno de los aprendizajes más significativos durante el desarrollo de este proyecto fue el uso de GitHub como herramienta profesional para organizar, versionar y documentar nuestro trabajo.
 
- Uso de GitHub como repositorio principal 
- 
+ **Uso de GitHub como repositorio principal**
 Aprendimos a:
 - Crear un repositorio desde cero e integrarlo con Visual Studio.  
 - Subir un proyecto complejo con múltiples carpetas, recursos e imágenes.    
 - Revisar el historial de cambios para identificar cuándo se introdujo un error.  
 - Utilizar GitHub como un punto central donde todos los integrantes del equipo trabajan de manera coordinada. 
-
 Comprendimos que esta metodología reduce errores y facilita la colaboración.
 
- Uso de la Wiki de GitHub como documento técnico externo  
-
+ **Uso de la Wiki de GitHub como documento técnico externo**  
 La Wiki fue un componente esencial requerido oficialmente por el proyecto, por lo que dedicamos tiempo a aprender:
 - Cómo crear páginas individuales para cada sección de la documentación  
 - Cómo estructurar la Wiki para que funcione como si fuera un sitio web  
 - Cómo agregar títulos, índices, secciones y enlaces internos    
-
 Este aprendizaje nos permitió documentar el proyecto de forma profesional, clara y navegable, utilizando buenas prácticas de ingeniería como:
 - Separación entre código y documentación  
 - Organización jerárquica  
 
- Integración del trabajo de todos los integrantes
+ **Integración del trabajo de todos los integrantes**
 GitHub nos permitió trabajar simultáneamente sin perder información. 
-
 Aprendimos a:
 - Integrar cambios desde distintas ramas hacia main  
 - Revisar y probar los cambios de compañeros antes de fusionarlos  
