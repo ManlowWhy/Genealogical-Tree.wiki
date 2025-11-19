@@ -176,3 +176,6 @@ Aprendimos a:
 Desarrollar este proyecto no solo reforzó nuestros conocimientos técnicos, sino que también nos permitió crecer como equipo y como estudiantes. La creación del módulo árbol genealógico, grafo, interfaz gráfica, mapa interactivo y pruebas representó un aprendizaje significativo que nos prepara para proyectos más complejos en los siguientes años de la carrera.
 
 Este documento resume nuestra evolución y el camino que recorrimos para construir una solución completa, coherente y funcional.
+
+
+- [Principal](./Home)
