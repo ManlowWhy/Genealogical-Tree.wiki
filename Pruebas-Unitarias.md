@@ -16,6 +16,8 @@ A continuación, se detallan una por una, explicando qué hace cada prueba, qué
 
 Estas pruebas verifican el funcionamiento del método interno CalcularEdad ubicado en **FormRegistro**, utilizando PrivateType para probar un método privado estático.
 
+-------------------------
+
   **1. CalcularEdad_CuandoCumpleEsteAño_RegresaEdadCorrecta**
 **Valida:**  
 Que una persona que cumple años durante el año actual tenga la edad correcta incluso si aún no cumple su cumpleaños en la fecha de prueba.
