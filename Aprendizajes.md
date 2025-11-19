@@ -141,6 +141,7 @@ Uno de los aprendizajes más significativos durante el desarrollo de este proyec
 
 
  **Uso de GitHub como repositorio principal**
+
 Aprendimos a:
 - Crear un repositorio desde cero e integrarlo con Visual Studio.  
 - Subir un proyecto complejo con múltiples carpetas, recursos e imágenes.    
@@ -162,6 +163,7 @@ Este aprendizaje nos permitió documentar el proyecto de forma profesional, clar
  **Integración del trabajo de todos los integrantes**
 
 GitHub nos permitió trabajar simultáneamente sin perder información. 
+
 Aprendimos a:
 - Integrar cambios desde distintas ramas hacia main  
 - Revisar y probar los cambios de compañeros antes de fusionarlos  
