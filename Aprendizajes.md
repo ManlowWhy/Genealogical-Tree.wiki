@@ -8,7 +8,7 @@ Esta sección resume los aprendizajes más significativos que obtuvimos durante 
 
 ## 1. Comprensión profunda de estructuras de datos
 
-### **Árbol genealógico como estructura de datos real**
+ **Árbol genealógico como estructura de datos real**
 Al implementar clases como Persona y NodoFamiliar, aprendimos a representar un linaje mediante un árbol donde cada nodo conserva referencias coherentes a padres e hijos. Comprendimos mejor:
 
 - Relaciones padre–hijo  
@@ -18,7 +18,7 @@ Al implementar clases como Persona y NodoFamiliar, aprendimos a representar un l
 
 La construcción del árbol no solo reforzó la teoría vista en el curso, sino que nos permitió aplicarla para resolver un problema concreto y visual.
 
-### **Implementación manual de un grafo**
+ **Implementación manual de un grafo**
 El requerimiento del proyecto exigía crear un grafo desde cero. Esto nos obligó a:
 
 - Implementar listas de adyacencia propias en la clase `GrafoFamiliar`  
@@ -28,7 +28,7 @@ El requerimiento del proyecto exigía crear un grafo desde cero. Esto nos oblig�
 
 Este proceso nos ayudó a comprender cómo funcionan realmente los grafos más allá de la teoría: cómo se almacenan internamente, cómo se conectan los nodos y cómo se manipulan en la práctica.
 
-### **Cálculo de distancias**
+ **Cálculo de distancias**
 Tuvimos que trabajar con fórmulas geográficas y manipular correctamente las coordenadas.
  Comprendimos:
 - Fórmulas de distancia entre pares de puntos  
