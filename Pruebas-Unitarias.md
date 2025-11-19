@@ -125,7 +125,7 @@ Que el método privado `ObtenerNivelGeneracional` clasifique correctamente los n
 | Primo      | 3 |
 
 **Prueba el método:**  
-`ObtenerNivelGeneracional` (método privado de FormRegistro invocado via `PrivateObject`)
+`ObtenerNivelGeneracional` 
 
 **Importancia:**  
 Define cómo se ordenarán visual o lógicamente los familiares en el árbol.
