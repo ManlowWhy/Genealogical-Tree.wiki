@@ -10,7 +10,7 @@ El proyecto cuenta con **10 pruebas unitarias**, distribuidas en tres módulos p
 
 A continuación, se detallan una por una, explicando qué hace cada prueba, qué se busca asegurar y qué parte del proyecto valida.
 
----
+-------------------------
 
 ## 1. Pruebas del cálculo de edad (EdadTests.cs)
 
@@ -26,7 +26,7 @@ CalcularEdad.
 **Importancia:**  
 Evita errores cuando alguien está cerca de cumplir años.
 
----
+-------------------------
 
  **2. CalcularEdad_CuandoCumplemanana_RegresaEdadCorrecta**
 **Valida:**  
@@ -38,7 +38,7 @@ CalcularEdad
 **Importancia:**  
 Confirma que la aplicación no suma edad antes de tiempo.
 
----
+-------------------------
 
  **3. CalcularEdad_FechaFutura_RegresaCero**
 **Valida:**  
@@ -49,14 +49,15 @@ CalcularEdad
 
 **Importancia:**  
 Evita edades negativas y mantiene integridad en el registro.
----
+
+-------------------------
 
 ## 2. Pruebas del grafo familiar (GrafoFamiliarTests.cs)
 
 Estas pruebas validan el funcionamiento de la clase GrafoFamiliar, que almacena nodos por parentezco y gestiona la red geográfica de miembros.
 Cada prueba inicia con GrafoFamiliar.Nodos.Clear() para garantizar independencia.
 
----
+-------------------------
 
   **4. AgregarNodo_ConPadre_CreaRelacionCorrecta**
 **Valida:**  
@@ -68,7 +69,7 @@ GrafoFamiliar.AgregarNodo()
 **Importancia:**  
 Comprueba que las relaciones familiares se registran en la estructura del grafo.
 
----
+-------------------------
 
  **5. AgregarNodo_InsertaConClaveCorrecta**
 **Valida:**  
@@ -80,7 +81,7 @@ AgregarNodo
 **Importancia:**  
 Evita claves incorrectas o inconsistentes en la estructura interna.
 
----
+-------------------------
   **6. AgregarNodo_MismoParentezco_ReemplazaPorUltimoInsertado**
 **Valida:**  
 Que cuando dos personas tienen el mismo parentezco principal, el segundo nodo reemplace al primero en la clave correspondiente.
@@ -90,6 +91,8 @@ AgregarNodo
 
 **Importancia:**  
 Evita duplicados y garantiza la actualización correcta del grafo.
+
+-------------------------
 
  **7. AgregarNodo_PadreNoExiste_NoCreaRelacion**
 **Valida:**  
@@ -101,11 +104,12 @@ AgregarNodo
 **Importancia:**  
 Asegura integridad relacional dentro del grafo familiar.
 
----
-
+-------------------------
 ## 3. Pruebas de relaciones familiares y niveles generacionales (RelacionesArbolTests.cs)
 
 Estas pruebas validan la lógica que clasifica el parentezco por niveles generacionales, invocando el método privado ObtenerNivelGeneracional mediante PrivateObject.
+
+-------------------------
 
  **8. ObtenerNivelGeneracional_ValidaCorrectamente**
 **Valida:**  
@@ -124,7 +128,7 @@ ObtenerNivelGeneracional (método privado de FormRegistro invocado via `PrivateO
 **Importancia:**  
 Define cómo se ordenarán visual o lógicamente los familiares en el árbol.
 
----
+-------------------------
 
  **9. ObtenerPadresSegunParentezco_RegresaPadresCorrectos**
 **Valida:**  
@@ -136,7 +140,7 @@ Un método interno manejado dentro de FormRegistro para determinar jerarquía.
 **Importancia:**  
 Controla la coherencia del árbol genealógico.
 
----
+-------------------------
 
  **10. ObtenerPadresSegunParentezco_ParentescoInvalido_RegresaNulo**
 **Valida:**  
@@ -148,7 +152,7 @@ El mismo método de detección de padres que la prueba anterior.
 **Importancia:**  
 Evita relaciones inventadas o ciclos en el árbol.
 
----
+-------------------------
 
 # Conclusión
 
