@@ -1,169 +1,142 @@
 # Pruebas Unitarias
 
-El proyecto incorpora un conjunto de pruebas unitarias diseñadas para validar el funcionamiento interno de las principales estructuras y métodos de la aplicación. Estas pruebas garantizan que el árbol genealógico, el grafo familiar, el cálculo de edades y la lógica de parentescos funcionen correctamente aun cuando el proyecto crezca en complejidad.
+El proyecto incorpora un conjunto de pruebas unitarias diseñadas para validar el funcionamiento interno de las estructuras centrales de la aplicación. Estas pruebas garantizan que el árbol genealógico, el grafo familiar, el cálculo de distancias y las relaciones padre con hijo se mantengan coherentes incluso cuando el sistema crezca o se modifique en el futuro.
 
-El proyecto cuenta con **10 pruebas unitarias**, distribuidas en tres módulos principales:
+En total se implementaron 10 pruebas unitarias, agrupadas en tres bloques principales:
 
-- **EdadTests (3 pruebas)**
-- **GrafoFamiliarTests (4 pruebas)**
-- **RelacionesArbolTests (3 pruebas)**
+Bloque 1: Registro, cálculo de edad y lista global de personas
+(FormRegistroTests y DatosGlobalesTests) – 4 pruebas
 
-A continuación, se detallan una por una, explicando qué hace cada prueba, qué se busca asegurar y qué parte del proyecto valida.
+Bloque 2: Grafo familiar y cálculos geográficos
+(GrafoFamiliarTests, FormMapaTests, FormMapaRelacionesTests) – 4 pruebas
 
--------------------------
+Bloque 3: Relaciones familiares padre–hijo
+(RelacionesArbolTests) – 2 pruebas
 
-## 1. Pruebas del cálculo de edad (EdadTests.cs)
+A continuación se detallan una por una, explicando qué hace cada prueba, qué se busca asegurar y qué parte del proyecto valida.
 
-Estas pruebas verifican el funcionamiento del método interno CalcularEdad ubicado en **FormRegistro**, utilizando PrivateType para probar un método privado estático.
+1. Pruebas sobre registro, edad y lista global
 
--------------------------
+(FormRegistroTests.cs y DatosGlobalesTests.cs)
 
-  **1. CalcularEdad_CuandoCumpleEsteAño_RegresaEdadCorrecta**
-**Valida:**  
-Que una persona que cumple años durante el año actual tenga la edad correcta incluso si aún no cumple su cumpleaños en la fecha de prueba.
+1. CalcularEdad_FechaFutura_RegresaCero
+Valida:
+Que, si el usuario intenta registrar una fecha de nacimiento futura, la edad calculada sea exactamente 0.
 
-**Prueba el método:**  
-`CalcularEdad`
+Prueba el método:
+CalcularEdad (método estático privado utilizado en el formulario de registro).
 
-**Importancia:**  
-Evita errores cuando alguien está cerca de cumplir años.
+Importancia:
+Evita edades negativas o incoherentes en la base de datos y protege al resto del sistema de entradas erróneas, algo crítico en una aplicación que se basa en líneas de tiempo familiares.
 
--------------------------
+2. ObtenerPadresSegunParentezco_Hijo_RegresaMadreYPadre
+Valida:
+Que, al registrar a alguien con parentezco "Hijo", el método interno devuelva exactamente la lista ["Madre", "Padre"] como opciones válidas de progenitores.
 
- **2. CalcularEdad_CuandoCumplemanana_RegresaEdadCorrecta**
-**Valida:**  
-Que si el cumpleaños es al día siguiente, la edad regresada sea la correcta (sin adelantarse al cumpleaños).
+Prueba el método:
+ObtenerPadresSegunParentezco (método privado del formulario de registro).
 
-**Prueba el método:**  
-`CalcularEdad`
+Importancia:
+Asegura que la lógica que propone posibles padres sea consistente con la estructura genealógica. Si aquí hubiera un error, el usuario podría asignar relaciones imposibles o incoherentes desde la interfaz.
 
-**Importancia:**  
-Confirma que la aplicación no suma edad antes de tiempo.
+3. ReconectarGrafo_ConectaHijaConMadreYPadre
+Valida:
+Que, cuando se reconstruye el grafo después de un cambio, una hija quede conectada únicamente a su madre y padre reales, eliminando conexiones “basura” que pudieran haber quedado antes.
 
--------------------------
+Prueba el método:
+ReconectarGrafo (método privado del formulario de registro que reorganiza el GrafoFamiliar).
 
- **3. CalcularEdad_FechaFutura_RegresaCero**
-**Valida:**  
-Que si el usuario ingresa accidentalmente una fecha futura, la edad calculada sea 0, evitando inconsistencias.
+Importancia:
+Garantiza que el grafo no acumule relaciones antiguas o incorrectas al editar datos. Sin esta prueba, sería fácil introducir errores difíciles de detectar donde una persona aparece unida a padres equivocados.
 
-**Prueba el método:**  
-`CalcularEdad`
+4. Familia_AlAgregarPersonas_SeIncrementaElConteo
+Valida:
+Que la lista global DatosGlobales.Familia realmente almacene las personas añadidas y que el conteo refleje los elementos agregados.
 
-**Importancia:**  
-Evita edades negativas y mantiene integridad en el registro.
+Prueba el método/estructura:
+Colección estática DatosGlobales.Familia.
 
--------------------------
+Importancia:
+Esta lista es el “repositorio central” que consumen varios formularios. Si aquí fallara, todo el resto de la aplicación (mapa, relaciones, búsquedas) trabajaría con datos incompletos o inconsistentes.
 
-## 2. Pruebas del grafo familiar (GrafoFamiliarTests.cs)
+2. Pruebas del grafo familiar y cálculos geográficos
 
-Estas pruebas validan el funcionamiento de la clase GrafoFamiliar, que almacena nodos por parentezco y gestiona la red geográfica de miembros.
-Cada prueba inicia con GrafoFamiliar.Nodos.Clear() para garantizar independencia.
+(GrafoFamiliarTests.cs, FormMapaTests.cs, FormMapaRelacionesTests.cs)
 
--------------------------
+5. AgregarNodo_GuardaEnDiccionarioPorParentezco
+Valida:
+Que, al agregar un NodoFamiliar, éste quede almacenado en el diccionario GrafoFamiliar.Nodos usando el parentezco como clave.
 
-  **4. AgregarNodo_ConPadre_CreaRelacionCorrecta**
-**Valida:**  
-Que al agregar un nodo con referencia a un padre, la relación entre ambos se cree correctamente en el grafo.
+Prueba el método:
+GrafoFamiliar.AgregarNodo.
 
-**Prueba el método:**  
-`GrafoFamiliar.AgregarNodo()`
+Importancia:
+Es la base de la estructura de grafo. Si un nodo se guarda con una clave incorrecta, el resto de la lógica (rutas, distancias, relaciones) no podría encontrarlo correctamente.
 
-**Importancia:**  
-Comprueba que las relaciones familiares se registran en la estructura del grafo.
+6. HaversineKm_UnGradoLatitudEnEcuador_Aprox111Km
+Valida:
+Que la función de distancia geográfica HaversineKm devuelva aproximadamente 111 km al medir entre dos puntos separados por 1° de latitud en el ecuador.
 
--------------------------
+Prueba el método:
+FormMapa.HaversineKm.
 
- **5. AgregarNodo_InsertaConClaveCorrecta**
-**Valida:**  
-Que el nodo se agregue usando su parentezco como clave dentro del diccionario `Nodos`.
+Importancia:
+Confirma que las distancias mostradas en el mapa no son arbitrarias, sino que responden a una fórmula correcta. Esto es esencial para que el usuario confíe en los kilómetros que aparecen entre miembros de la familia.
 
-**Prueba el método:**  
-`AgregarNodo`
+7. ToRad_180Grados_EsPiRadianes
+Valida:
+Que la función de conversión de grados a radianes retorne exactamente π cuando se le pasa 180°.
 
-**Importancia:**  
-Evita claves incorrectas o inconsistentes en la estructura interna.
+Prueba el método:
+FormMapa.ToRad.
 
--------------------------
-  **6. AgregarNodo_MismoParentezco_ReemplazaPorUltimoInsertado**
-**Valida:**  
-Que cuando dos personas tienen el mismo parentezco principal, el segundo nodo reemplace al primero en la clave correspondiente.
+Importancia:
+Es una función auxiliar, pero crucial para que la fórmula de Haversine funcione correctamente. Un error aquí distorsionaría todas las distancias geográficas calculadas.
 
-**Prueba el método:**  
-`AgregarNodo`
+8. RedibujarRelaciones_CreaUnaRutaYUnaEtiquetaPorRelacionValida
+Valida:
+Que, al redibujar las relaciones en el mapa, por cada relación padre–hijo válida se trace una sola ruta en el overlay de rutas y se coloque una sola etiqueta con la distancia en el overlay de marcadores.
 
-**Importancia:**  
-Evita duplicados y garantiza la actualización correcta del grafo.
+Prueba el método:
+FormMapaRelaciones.RedibujarRelaciones.
 
--------------------------
+Importancia:
+Garantiza que lo que el usuario ve en el mapa corresponde exactamente a los datos almacenados: ni rutas duplicadas, ni relaciones omitidas. Es una prueba clave para la parte visual y geográfica del proyecto.
 
- **7. AgregarNodo_PadreNoExiste_NoCreaRelacion**
-**Valida:**  
-Que si se intenta agregar un nodo hijo cuyo padre no existe en el grafo, no se cree una relación inválida.
+3. Pruebas de relaciones familiares padre–hijo
 
-**Prueba el método:**  
-`AgregarNodo`
+(RelacionesArbolTests.cs)
 
-**Importancia:**  
-Asegura integridad relacional dentro del grafo familiar.
+9. DefinirPadreHijo_NoCreaRelacionesDuplicadas
+Valida:
+Que, si se intenta registrar dos veces la misma combinación de cédulas padre con hijo, solo se almacene una relación en la lista RelacionesFamilia.Relaciones.
 
--------------------------
-## 3. Pruebas de relaciones familiares y niveles generacionales (RelacionesArbolTests.cs)
+Prueba el método:
+RelacionesFamilia.DefinirPadreHijo.
 
-Estas pruebas validan la lógica que clasifica el parentezco por niveles generacionales, invocando el método privado ObtenerNivelGeneracional mediante PrivateObject.
+Importancia:
+Evita duplicados en la estructura de relaciones. Sin esta protección, el árbol genealógico podría mostrar varias líneas duplicadas entre las mismas personas y complicar el mantenimiento de los datos.
 
--------------------------
+10. EliminarRelacionesDe_EliminaTodasLasRelacionesDeLaPersona
+Valida:
+Que, al solicitar la eliminación de relaciones asociadas a una cédula, desaparezcan todas las relaciones donde esa persona participa, ya sea como padre o como hijo.
 
- **8. ObtenerNivelGeneracional_ValidaCorrectamente**
-**Valida:**  
-Que el método privado `ObtenerNivelGeneracional` clasifique correctamente los niveles:
+Prueba el método:
+RelacionesFamilia.EliminarRelacionesDe.
 
-| Parentezco | Nivel |
-|------------|--------|
-| Abuela     | 0 |
-| Madre      | 1 |
-| Hija       | 2 |
-| Primo      | 3 |
+Importancia:
+Es esencial cuando se elimina o corrige un registro de persona. Garantiza que no queden “relaciones fantasma” colgando, lo que mantendría un árbol visualmente correcto y consistente con los datos reales.
 
-**Prueba el método:**  
-`ObtenerNivelGeneracional` 
+Conclusión
 
-**Importancia:**  
-Define cómo se ordenarán visual o lógicamente los familiares en el árbol.
+Las pruebas unitarias implementadas cubren las áreas que más impacto tienen en el funcionamiento de la aplicación:
 
--------------------------
+Integridad de los datos personales y del registro.
 
- **9. ObtenerPadresSegunParentezco_RegresaPadresCorrectos**
-**Valida:**  
-Que el sistema identifique correctamente quién es el padre/madre según el tipo de parentezco asignado al nodo ingresado.
+Consistencia de la estructura del grafo y de los cálculos geográficos.
 
-**Prueba el método:**  
-`ObtenerPadresSegunParentezco`
+Corrección de las relaciones padre–hijo y de las listas globales compartidas.
 
-**Importancia:**  
-Controla la coherencia del árbol genealógico.
-
--------------------------
-
- **10. ObtenerPadresSegunParentezco_ParentescoInvalido_RegresaNulo**
-**Valida:**  
-Que si el parentezco ingresado no corresponde a ninguna relación padre-hijo válida, el sistema no asigne un padre erróneo.
-
-**Prueba el método:**  
-`ObtenerPadresSegunParentezco`
-
-**Importancia:**  
-Evita relaciones inventadas o ciclos en el árbol.
-
--------------------------
-
-# Conclusión
-
-Las pruebas unitarias implementadas cubren todas las áreas críticas del proyecto:
-
-- **Integridad de datos personales** 
-- **Consistencia del grafo familiar**   
-- **Corrección de la lógica genealógica**  
-
-Estas pruebas no solo validan el comportamiento actual, sino que aseguran que futuras mejoras en la lógica del proyecto no rompan funcionalidades existentes, cumpliendo así con el requerimiento de calidad solicitado en la especificación oficial del Proyecto 2.
+Gracias a estas 10 pruebas, cualquier cambio futuro en la lógica (nuevos formularios, mejoras en el mapa o en el grafo) puede verificarse rápidamente. Si una modificación rompe algo que antes funcionaba, las pruebas fallan de inmediato y señalan el problema, cumpliendo así con el requerimiento de calidad definido para este proyecto.
 
 - [Principal](./Home)
