@@ -58,18 +58,48 @@ El uso del DateTimePicker fue especialmente importante, ya que pasamos de un cam
 
 ## 3. Creación de pruebas unitarias para garantizar calidad
 
-El proyecto nos permitió escribir nuestras primeras pruebas unitarias reales mediante MSTest. Implementamos pruebas como:
+A partir de los aprendizajes adquiridos durante el desarrollo del proyecto, pudimos escribir nuestras primeras pruebas unitarias reales mediante MSTest, distribuidas en varias clases de prueba que cubren las partes más importantes de la aplicación:
 
-- EdadTests para validar el cálculo correcto de la edad  
-- RelacionesArbolTests para verificar coherencia estructural del árbol  
-- GrafoFamiliarTests para validar nodos, conexiones y distancias  
+- **FormRegistroTests** y **DatosGlobalesTests** para validar el cálculo correcto de la edad y el manejo de la lista global de personas.  
+- **GrafoFamiliarTests** para verificar la inserción de nodos, las relaciones padre–hijo y la consistencia del diccionario interno del grafo.  
+- **FormMapaTests** y **FormMapaRelacionesTests** para comprobar los cálculos de distancia geográfica y el redibujado de rutas en el mapa.  
+- **RelacionesArbolTests** para asegurar que las relaciones padre–hijo entre cédulas se gestionen sin duplicados ni “relaciones fantasma”.
 
-Gracias a esto aprendimos:
+En las pruebas relacionadas con el registro y los datos personales (**FormRegistroTests** y **DatosGlobalesTests**) trabajamos con casos límite de fechas y almacenamiento:
 
-- A identificar métodos que requieren pruebas  
-- A validar casos límite (fechas futuras, coordenadas inválidas, nodos repetidos)  
-- A estructurar proyectos de pruebas separados de la aplicación principal  
-- A escribir pruebas reproducibles y confiables  
+- Si el usuario ingresa una fecha de nacimiento futura, la aplicación debe devolver 0 años para evitar inconsistencias.  
+- Se verifica que la lista global `Familia` realmente aumente su conteo cuando se agregan nuevas personas, asegurando que los formularios trabajen sobre los mismos datos.
+
+En **GrafoFamiliarTests** nos enfocamos en el comportamiento del grafo cuando se agregan nodos:
+
+- Cada nodo se inserta usando su parentezco como clave en el diccionario interno.  
+- Se crea correctamente la relación padre–hijo cuando el parentezco del padre existe en el grafo.  
+- Cada nodo se inserta usando su parentezco como clave en el diccionario interno.  
+- Se crea correctamente la relación padre–hijo cuando el parentezco del padre existe en el grafo. 
+
+Además, al revisar y analizar el método `AgregarNodo`, comprendimos que:
+
+- Cuando se insertan dos nodos con el mismo parentezco, el último reemplaza al existente en el diccionario.  
+- Si se intenta agregar un nodo cuyo padre no está en el grafo, no se genera ninguna relación inválida gracias a la verificación con `ContainsKey`.
+ 
+
+En las pruebas ligadas al mapa (**FormMapaTests** y **FormMapaRelacionesTests**) validamos la parte geográfica y visual:
+
+- La función de distancia Haversine devuelve un valor coherente (por ejemplo, aproximadamente 111 km por cada grado de latitud).  
+- La conversión de grados a radianes funciona correctamente, lo que es clave para que las distancias sean fiables.  
+- Al redibujar las relaciones en el mapa se genera exactamente una ruta y una etiqueta de distancia por cada relación válida, evitando duplicados y omisiones.
+
+Finalmente, en **RelacionesArbolTests** se verifican aspectos clave de la lógica genealógica a nivel de cédulas:
+
+- Que el método que define relaciones padre–hijo no cree duplicados si se intenta registrar la misma combinación dos veces.  
+- Que, al eliminar las relaciones asociadas a una persona, se borren todas las conexiones donde aparece como padre o como hijo, evitando que queden relaciones inconsistentes en memoria.
+
+Gracias a estas pruebas, y al proceso de diseñarlas a partir de los conocimientos vistos en el curso, aprendimos a:
+
+- Identificar qué métodos “internos” requerían pruebas unitarias (como `CalcularEdad`, `AgregarNodo`, las funciones de distancia o las operaciones sobre relaciones).  
+- Diseñar casos de prueba con fechas, parentezcos, distancias y combinaciones de cédulas que realmente ponen a prueba la lógica del sistema.  
+- Separar el proyecto de pruebas de la aplicación principal y usarlo como herramienta de verificación cada vez que hicimos cambios importantes.  
+- Escribir pruebas reproducibles que detectan rápidamente cuando una modificación rompe algo que antes funcionaba, aumentando la confianza en la calidad del proyecto.
 
 ----------------------------------
 
