@@ -67,7 +67,7 @@ A partir de los aprendizajes adquiridos durante el desarrollo del proyecto, pudi
 
 En las pruebas relacionadas con el registro y los datos personales (**FormRegistroTests** y **DatosGlobalesTests**) trabajamos con casos límite de fechas y almacenamiento:
 
-- Si el usuario ingresa una fecha de nacimiento futura, la aplicación debe devolver 0 años para evitar inconsistencias.  
+- Cuando una persona tiene fecha de defunción registrada, se verifica que la edad se calcule utilizando esa fecha (edad al fallecer) y no la fecha actual. 
 - Se verifica que la lista global `Familia` realmente aumente su conteo cuando se agregan nuevas personas, asegurando que los formularios trabajen sobre los mismos datos.
 
 En **GrafoFamiliarTests** nos enfocamos en el comportamiento del grafo cuando se agregan nodos:
