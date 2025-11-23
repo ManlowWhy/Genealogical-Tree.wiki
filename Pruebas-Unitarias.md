@@ -20,15 +20,15 @@ A continuación se detallan una por una, explicando qué hace cada prueba, qué 
 ### 1. Pruebas sobre registro, edad y lista global  
 *(FormRegistroTests.cs y DatosGlobalesTests.cs)*
 
-**1. CalcularEdad_FechaFutura_RegresaCero**  
+**1. CalcularEdad_PersonaFallecida_UsaFechaDefuncion**  
 **Valida:**  
-Que, si el usuario intenta registrar una fecha de nacimiento futura, la edad calculada sea exactamente 0.
+Que, cuando una persona tiene registrada una fecha de fallecimiento, la edad se calcule usando esa fecha como referencia y no la fecha actual. Por ejemplo, si nació en 1980 y falleció en 2020, la edad resultante debe ser 40 años.
 
 **Prueba el método:**  
-`CalcularEdad` (método estático privado utilizado en el formulario de registro).
+`CalcularEdad` (método estático privado utilizado en el formulario de registro, recibiendo fecha de nacimiento y fecha de referencia).
 
 **Importancia:**  
-Evita edades negativas o incoherentes en la base de datos y protege al resto del sistema de entradas erróneas, algo crítico en una aplicación que se basa en líneas de tiempo familiares.
+Garantiza que la aplicación muestre la **edad real al momento de fallecer**, que es información clave en un árbol genealógico. Sin esta prueba, un cambio en la lógica podría hacer que se calcule la edad como si la persona siguiera viva.
 
 ---
 
