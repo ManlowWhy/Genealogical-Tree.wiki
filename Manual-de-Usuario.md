@@ -2,13 +2,13 @@
 
 En este manual se explica cómo utilizar la aplicación para registrar miembros de la familia, posicionar sus ubicaciones en un mapa y visualizar las relaciones mediante un grafo y un árbol genealógico.
 
-1. Pantalla principal: Árbol Genealógico
+**1. Pantalla principal: Árbol Genealógico**
 
 Al iniciar la aplicación verá la pantalla de inicio. La cual muestra instrucciones. Al presionar “Continuar”, se abrirá otra pantalla (Mapa interactivo).
 
 <img width="921" height="397" alt="image" src="https://github.com/user-attachments/assets/0e861965-7bcd-4793-8573-5e6a00dfa82e" />
 
-2. Pantalla de gestión y visualización: Mapa Interactivo
+**2. Pantalla de gestión y visualización: Mapa Interactivo**
 
 Es el centro de control del proyecto, donde podrá navegarse por el mapa, agregarse miembros familiares y visualizar sus conexiones.
 Para navegar en el mapa:
@@ -18,9 +18,9 @@ Para navegar en el mapa:
 <img width="921" height="496" alt="image" src="https://github.com/user-attachments/assets/0ed265b0-2925-43ec-8bab-ced9da30a885" />
 
 
-2.1. Registro de un nuevo familiar
+**2.1. Registro de un nuevo familiar**
 
-Para añadir una persona al sistema, debe asignarle primero una ubicación en el mapa.
+Para **añadir una persona** al sistema, debe asignarle primero una ubicación en el mapa.
 Pasos:
 
 1. Navegue hasta el lugar donde desea ubicar al familiar.
@@ -28,7 +28,7 @@ Pasos:
 3. Seleccione la opción "Nuevo miembro aquí".
 4. Proceda a completar el “Formulario de Registro” en la ventana que se abrirá.
 
-2.2. Formulario Registro de datos
+**2.2. Formulario Registro de datos**
 
 <img width="921" height="624" alt="image" src="https://github.com/user-attachments/assets/ced28f6c-72da-4702-bfd0-4700528b00ee" />
 
@@ -40,18 +40,21 @@ Ingrese la información requerida del miembro familiar que quiere incorporar:
 
 Una vez completado lo anterior, presione “Agregar familiar”. La aplicación le mostrará el mapa y en un ícono circula podrá visualizar la persona ingresada. Al situar el cursor sobre ese ícono obtendrá información de la persona.
 
-Para agregar otro miembro, repita lo indicado en 2.1. Registro de un nuevo familiar.
+Para agregar otro miembro, repita lo indicado en **_2.1. Registro de un nuevo familiar_**.
 Conforme vaya agregando familiares, el panel derecho en el Registro de datos, le mostrará las personas agregadas.
 
 <img width="955" height="621" alt="image" src="https://github.com/user-attachments/assets/03f94e61-ae9f-47d4-ba27-eb33b22966f8" />
 
-3. Establecer relaciones (Conexiones del grafo)
+**3. Establecer relaciones**
 
 La aplicación modela las relaciones mediante un grafo. Una relación se establece entre dos personas.
-Proceso de Conexión:
+
+**Proceso de Conexión:**
+
 1. Seleccionar "Origen" (Persona A):
 * Haga un solo clic izquierdo sobre el marcador de la primera persona (Madre/Padre).
 * En la barra superior del mapa, se indicará "Mapa Interactivo - Origen:" más el nombre de la persona Origen
+
 2. Seleccionar "Destino" (Persona B) y definir relación:
 * Haga clic derecho sobre el marcador de la segunda persona (Hija/Hijo).
 * Se abrirá un menú contextual con las opciones de relación, usando los nombres de las personas seleccionadas.
@@ -70,7 +73,7 @@ Además, la sección "Estadísticas" se visualizan los datos de cálculos de los
 <img width="719" height="444" alt="image" src="https://github.com/user-attachments/assets/a77ffa83-bbc3-436b-bc16-0e0c0d37139f" />
 
 
-4. Visualización del Árbol Familiar
+**4. Visualización del Árbol Familiar**
 
 Esta funcionalidad presenta una vista jerárquica de las relaciones “Padre-Hijo”.
 Al presionar en el botón "Generar árbol" abre una ventana nueva denominada "Árbol genealógico construido".
