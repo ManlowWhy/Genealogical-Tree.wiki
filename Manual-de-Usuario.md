@@ -84,3 +84,4 @@ Se muestra a los miembros ordenados por nivel generacional, con líneas que indi
 Presionando el botón "Guardar imagen" puede exportar la visualización del árbol genealógico construido como un archivo de imagen
 
 
+- [Volver a Portada](./Home)
