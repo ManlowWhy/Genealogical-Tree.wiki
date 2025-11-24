@@ -65,7 +65,7 @@ La solución fue diseñada para cumplir con los requerimientos del documento ofi
 6. **Cálculo de distancias entre familiares**  
    Al seleccionar un familiar en el mapa, la aplicación utiliza los datos del grafo y funciones de distancia geográfica (Haversine, conversión a radianes) para calcular y mostrar las distancias hacia los demás miembros.
 
-7. **Pruebas unitarias (al menos 10)**  
+7. **Pruebas unitarias**  
    Se desarrolló un proyecto separado de pruebas (`ArbolGen.Tests`) con **10 pruebas unitarias** usando MSTest, que cubren:
    - Cálculo de edad (incluyendo personas fallecidas).  
    - Manejo de la lista global de personas.  
@@ -90,3 +90,5 @@ En conjunto, la aplicación y la documentación reflejan una solución que busca
 ---
 
 [Ir a Aprendizajes](./Aprendizajes) · [Ir a Diagramas](./Diagramas) · [Ir a Pruebas Unitarias](./Pruebas-Unitarias) · [Ir a Manual de Usuario](./Manual-de-Usuario)
+
+[Volver a la Portada](./Home)
