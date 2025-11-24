@@ -10,7 +10,7 @@ El objetivo es mostrar, de forma visual, cómo está organizada la aplicación y
 El diagrama de arquitectura muestra la aplicación desde una vista de alto nivel, dividiendo la solución en capas:
 
 
-![Diagrama de arquitectura de la aplicación](./images/diagrama-arquitectura.png)
+![Imagen de WhatsApp 2025-11-23 a las 22 02 48_43bf0772](https://github.com/user-attachments/assets/4ff69a87-24b1-499d-9520-6a4760fadbbd)
 
 ---
 
