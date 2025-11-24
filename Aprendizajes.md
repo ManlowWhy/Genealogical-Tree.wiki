@@ -206,4 +206,4 @@ Desarrollar este proyecto no solo reforzó nuestros conocimientos técnicos, sin
 Este documento resume nuestra evolución y el camino que recorrimos para construir una solución completa, coherente y funcional.
 
 
-- [Principal](./Home)
+- [Volver a Portada](./Home)
