@@ -18,8 +18,8 @@ El diagrama de arquitectura muestra la aplicación desde una vista de alto nivel
 
 El diagrama de clases describe las principales clases del sistema y sus relaciones:
 
+![mermaid-diagram (1) svg_page-0001](https://github.com/user-attachments/assets/bdcb1e15-c84f-4287-8f1e-2b7d8c4b4f2a)
 
-<img width="1748" height="670" alt="image" src="https://github.com/user-attachments/assets/df308a48-6793-4872-839d-c1e888674c42" />
 
 ---
 
