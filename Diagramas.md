@@ -19,7 +19,7 @@ El diagrama de arquitectura muestra la aplicación desde una vista de alto nivel
 El diagrama de clases describe las principales clases del sistema y sus relaciones:
 
 
-![Diagrama de clases del árbol genealógico](./images/diagrama-clases.png)
+<img width="1748" height="670" alt="image" src="https://github.com/user-attachments/assets/df308a48-6793-4872-839d-c1e888674c42" />
 
 ---
 
