@@ -59,27 +59,27 @@ Esta lista es el “repositorio central” que consumen varios formularios. Si a
 ### 2. Pruebas del grafo familiar y cálculos geográficos  
 *(GrafoFamiliarTests.cs, FormMapaTests.cs, FormMapaRelacionesTests.cs)*
 
-**4. AgregarNodo_GuardaEnDiccionarioPorParentezco**  
+**4. AgregarPersona_AgregaNodoConCedulaEnDiccionario**  
 **Valida:**  
-Que, al agregar un `NodoFamiliar`, este quede almacenado en el diccionario `GrafoFamiliar.Nodos` usando el parentezco como clave.
+Que, al agregar una `Persona` al grafo mediante `AgregarPersona`, se cree un nodo interno y quede almacenado en el diccionario usando la **cédula** como clave. Además, se comprueba que el nodo referencia exactamente a la instancia de `Persona` que se pasó.
 
-**Prueba el método:**  
-`GrafoFamiliar.AgregarNodo`.
+**Prueba el método/estructura:**  
+`GrafoFamiliar.AgregarPersona` y el diccionario interno `GrafoFamiliar.Nodos`.
 
 **Importancia:**  
-Es la base de la estructura de grafo. Si un nodo se guarda con una clave incorrecta, el resto de la lógica (rutas, distancias, relaciones) no podría encontrarlo correctamente.
+Garantiza que el grafo familiar represente fielmente a las personas registradas y que las búsquedas por cédula funcionen correctamente. Si la persona no se guarda o se guarda con una clave errónea, el resto del sistema (relaciones, mapa, recorridos) no podría encontrarla.
 
 ---
 
-**5. AgregarNodo_ConPadreAgregaHijoALaListaDeHijos**  
+**5. Conectar_CuandoAmbosExisten_LosVuelveVecinosBidireccionales**  
 **Valida:**  
-Que, al agregar un nodo indicando un `parentezcoPadre` existente, ese nuevo nodo se agregue correctamente a la lista de `Hijos` del nodo padre.
+Que, cuando ya existen dos personas en el grafo, al llamar a `Conectar(cedulaA, cedulaB)` ambas queden registradas como vecinas una de la otra en sus respectivas listas de `Vecinos`.
 
 **Prueba el método:**  
-`GrafoFamiliar.AgregarNodo`.
+`GrafoFamiliar.Conectar`.
 
 **Importancia:**  
-Comprueba que el grafo no solo almacena nodos aislados, sino que también construye correctamente la relación padre–hijo, que es la esencia del árbol familiar.
+Comprueba que el grafo no solo almacena nodos aislados, sino que también construye correctamente las conexiones entre ellos de forma **bidireccional**. Esto es clave para recorridos, cálculos de distancia y cualquier análisis de relaciones dentro del árbol genealógico.
 
 ---
 
@@ -134,15 +134,15 @@ Evita duplicados en la estructura de relaciones. Sin esta protección, el árbol
 
 ---
 
-**10. EliminarRelacionesDe_EliminaTodasLasRelacionesDeLaPersona**  
+**10. EliminarRelacionesDePersona_EliminaTodasLasRelacionesDeLaPersona**  
 **Valida:**  
-Que, al solicitar la eliminación de relaciones asociadas a una cédula, desaparezcan todas las relaciones donde esa persona participa, ya sea como padre o como hijo.
+Que, al llamar a `EliminarRelacionesDePersona` con una cédula específica, se eliminen todas las relaciones en las que esa persona aparece, tanto como padre como como hijo, de la lista `RelacionesFamilia.Relaciones`.
 
 **Prueba el método:**  
-`RelacionesFamilia.EliminarRelacionesDe`.
+`RelacionesFamilia.EliminarRelacionesDePersona`.
 
 **Importancia:**  
-Es esencial cuando se elimina o corrige un registro de persona. Garantiza que no queden “relaciones fantasma” colgando, lo que mantiene el árbol visualmente correcto y consistente con los datos reales.
+Es esencial cuando se elimina o corrige un registro de persona. Garantiza que no queden “relaciones fantasma” vinculadas a una cédula que ya no debería participar en el árbol familiar, manteniendo el modelo de datos y el grafo limpios y consistentes.
 
 ---
 
@@ -154,6 +154,9 @@ Las pruebas unitarias implementadas cubren las áreas que más impacto tienen en
 - Consistencia de la **estructura del grafo** y de los **cálculos geográficos**.  
 - Corrección de las **relaciones padre–hijo** y de las listas globales compartidas.
 
-Gracias a estas 10 pruebas, cualquier cambio futuro en la lógica (nuevos formularios, mejoras en el mapa o en el grafo) puede verificarse rápidamente. Si una modificación rompe algo que antes funcionaba, las pruebas fallan de inmediato y señalan el problema, cumpliendo así con el requerimiento de calidad definido para el Proyecto
+Gracias a estas 10 pruebas, cualquier cambio futuro en la lógica (nuevos formularios, mejoras en el mapa o en el grafo) puede verificarse rápidamente. Si una modificación rompe algo que antes funcionaba, las pruebas fallan de inmediato y señalan el problema, cumpliendo así con el requerimiento de calidad definido para el proyecto.
 
-- [Principal](./Home)
+---
+
+[Principal](./Home)
+3
