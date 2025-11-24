@@ -1,4 +1,4 @@
-# 🌳👨🏻‍👩🏻‍👧🏻‍👦🏻 Árbol Genealógico
+#  Árbol Genealógico
 
 -  [[Portada|Home]]
 
