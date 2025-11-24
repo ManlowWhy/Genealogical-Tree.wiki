@@ -60,28 +60,25 @@ El uso del DateTimePicker fue especialmente importante, ya que pasamos de un cam
 
 A partir de los aprendizajes adquiridos durante el desarrollo del proyecto, pudimos escribir nuestras primeras pruebas unitarias reales mediante MSTest, distribuidas en varias clases de prueba que cubren las partes más importantes de la aplicación:
 
-- **FormRegistroTests** y **DatosGlobalesTests** para validar el cálculo correcto de la edad y el manejo de la lista global de personas.  
-- **GrafoFamiliarTests** para verificar la inserción de nodos, las relaciones padre–hijo y la consistencia del diccionario interno del grafo.  
-- **FormMapaTests** y **FormMapaRelacionesTests** para comprobar los cálculos de distancia geográfica y el redibujado de rutas en el mapa.  
+- **FormRegistroTests y DatosGlobalesTests** para validar el cálculo correcto de la edad y el manejo de la lista global de personas.  
+- **GrafoFamiliarTests** para verificar la inserción de personas en el grafo, las conexiones entre ellas y la consistencia del diccionario interno.  
+- **FormMapaTests y FormMapaRelacionesTests** para comprobar los cálculos de distancia geográfica y el redibujado de rutas en el mapa.  
 - **RelacionesArbolTests** para asegurar que las relaciones padre–hijo entre cédulas se gestionen sin duplicados ni “relaciones fantasma”.
 
 En las pruebas relacionadas con el registro y los datos personales (**FormRegistroTests** y **DatosGlobalesTests**) trabajamos con casos límite de fechas y almacenamiento:
 
-- Cuando una persona tiene fecha de defunción registrada, se verifica que la edad se calcule utilizando esa fecha (edad al fallecer) y no la fecha actual. 
+- Cuando una persona tiene fecha de defunción registrada, se verifica que la edad se calcule utilizando esa fecha (edad al fallecer) y no la fecha actual.  
 - Se verifica que la lista global `Familia` realmente aumente su conteo cuando se agregan nuevas personas, asegurando que los formularios trabajen sobre los mismos datos.
 
-En **GrafoFamiliarTests** nos enfocamos en el comportamiento del grafo cuando se agregan nodos:
+En **GrafoFamiliarTests** nos enfocamos en el comportamiento del grafo cuando se agregan personas y se crean conexiones entre ellas:
 
-- Cada nodo se inserta usando su parentezco como clave en el diccionario interno.  
-- Se crea correctamente la relación padre–hijo cuando el parentezco del padre existe en el grafo.  
-- Cada nodo se inserta usando su parentezco como clave en el diccionario interno.  
-- Se crea correctamente la relación padre–hijo cuando el parentezco del padre existe en el grafo. 
+- Cada persona se inserta usando su **cédula** como clave en el diccionario interno del grafo.  
+- Se comprueba que, al llamar a `Conectar(cedulaA, cedulaB)`, ambas personas queden registradas como vecinas de forma **bidireccional** en sus listas de vecinos.
 
-Además, al revisar y analizar el método `AgregarNodo`, comprendimos que:
+Además, al revisar y analizar los métodos del grafo (`AgregarPersona` y `Conectar`), comprendimos que:
 
-- Cuando se insertan dos nodos con el mismo parentezco, el último reemplaza al existente en el diccionario.  
-- Si se intenta agregar un nodo cuyo padre no está en el grafo, no se genera ninguna relación inválida gracias a la verificación con `ContainsKey`.
- 
+- El uso de la cédula como clave permite identificar unívocamente a cada nodo y evita ambigüedades al buscar personas dentro del grafo.  
+- Las conexiones bidireccionales facilitan los recorridos y aseguran que, si hay una relación entre dos personas, esta pueda recorrerse en ambos sentidos sin inconsistencias.
 
 En las pruebas ligadas al mapa (**FormMapaTests** y **FormMapaRelacionesTests**) validamos la parte geográfica y visual:
 
@@ -96,10 +93,11 @@ Finalmente, en **RelacionesArbolTests** se verifican aspectos clave de la lógic
 
 Gracias a estas pruebas, y al proceso de diseñarlas a partir de los conocimientos vistos en el curso, aprendimos a:
 
-- Identificar qué métodos “internos” requerían pruebas unitarias (como `CalcularEdad`, `AgregarNodo`, las funciones de distancia o las operaciones sobre relaciones).  
+- Identificar qué métodos “internos” requerían pruebas unitarias (como `CalcularEdad`, las funciones del grafo, las funciones de distancia o las operaciones sobre relaciones).  
 - Diseñar casos de prueba con fechas, parentezcos, distancias y combinaciones de cédulas que realmente ponen a prueba la lógica del sistema.  
 - Separar el proyecto de pruebas de la aplicación principal y usarlo como herramienta de verificación cada vez que hicimos cambios importantes.  
 - Escribir pruebas reproducibles que detectan rápidamente cuando una modificación rompe algo que antes funcionaba, aumentando la confianza en la calidad del proyecto.
+
 
 ----------------------------------
 
