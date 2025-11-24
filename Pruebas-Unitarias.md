@@ -159,4 +159,3 @@ Gracias a estas 10 pruebas, cualquier cambio futuro en la lógica (nuevos formul
 ---
 
 [Principal](./Home)
-3
